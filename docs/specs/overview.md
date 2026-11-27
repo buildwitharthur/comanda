@@ -127,8 +127,7 @@ Qualquer transição fora dessa tabela é rejeitada pela api. Um pedido `FINISHE
 ## Ocupação de mesas
 
 - Uma mesa está **ocupada** enquanto tiver um pedido ativo (`PENDING` ou `IN_PREPARATION`) e **livre** caso contrário.
-- A ocupação é calculada a partir dos pedidos, não é um campo editado à mão.
-- A api rejeita a criação de um pedido em mesa ocupada, venha de qualquer garçom.
+- A ocupação é calculada a partir dos pedidos, não é um campo editado à mão.- A api rejeita a criação de um pedido em mesa ocupada, venha de qualquer garçom.
 - A mesa volta a ficar livre quando o pedido ativo é `FINISHED` ou `CANCELED`.
 
 ## Roles e permissões
