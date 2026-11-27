@@ -120,21 +120,21 @@ Os ícones de interface vêm de uma lib de ícones, a mesma no web e no mobile. 
 
 Use sempre o mesmo ícone para o mesmo conceito (ver [overview.md](../../overview.md)):
 
-| Conceito                              | Ícone sugerido                  | Cor (token)               |
-| ------------------------------------- | ------------------------------- | ------------------------- |
-| `PENDENTE`                            | relógio                         | `status.PENDENTE.solid`   |
-| `EM_PREPARO`                          | chama                           | `status.EM_PREPARO.solid` |
-| `FINALIZADO`                          | sino de balcão ("pronto!")      | `status.FINALIZADO.solid` |
-| `ENVIADO`                             | check em círculo                | `status.ENVIADO.solid`    |
-| `CANCELADO`                           | x em círculo                    | `status.CANCELADO.solid`  |
-| Role ADMIN                            | escudo                          | `role.ADMIN.fg`           |
-| Role GARCOM                           | pessoa / bandeja                | `role.GARCOM.fg`          |
-| Role COZINHA                          | chapéu de chef                  | `role.COZINHA.fg`         |
-| Mesa                                  | mesa (vista de cima ou de lado) | `mesa.<estado>.fg`        |
-| Pedido                                | recibo / comanda                | —                         |
-| Enviar pedido para a cozinha          | avião de papel                  | `action.primary.fg`       |
-| Consultar status (não há notificação) | atualizar (setas em círculo)    | —                         |
-| Desativar usuário                     | usuário com sinal de bloqueio   | `action.danger.bg`        |
-| Histórico do dia                      | relógio com seta de voltar      | —                         |
+| Conceito                              | Ícone sugerido                  | Cor (token)                   |
+| ------------------------------------- | ------------------------------- | ----------------------------- |
+| `PENDING`                             | relógio                         | `status.PENDING.solid`        |
+| `IN_PREPARATION`                      | chama                           | `status.IN_PREPARATION.solid` |
+| `FINISHED`                            | sino de balcão ("pronto!")      | `status.FINISHED.solid`       |
+| `SENT`                                | check em círculo                | `status.SENT.solid`           |
+| `CANCELED`                            | x em círculo                    | `status.CANCELED.solid`       |
+| Role ADMIN                            | escudo                          | `role.ADMIN.fg`               |
+| Role WAITER                           | pessoa / bandeja                | `role.WAITER.fg`              |
+| Role KITCHEN                          | chapéu de chef                  | `role.KITCHEN.fg`             |
+| Mesa                                  | mesa (vista de cima ou de lado) | `mesa.<estado>.fg`            |
+| Pedido                                | recibo / comanda                | —                             |
+| Enviar pedido para a cozinha          | avião de papel                  | `action.primary.fg`           |
+| Consultar status (não há notificação) | atualizar (setas em círculo)    | —                             |
+| Desativar usuário                     | usuário com sinal de bloqueio   | `action.danger.bg`            |
+| Histórico do dia                      | relógio com seta de voltar      | —                             |
 
 Como em todo o sistema, o ícone de status **acompanha** o rótulo e não o substitui.

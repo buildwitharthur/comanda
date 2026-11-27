@@ -25,7 +25,7 @@ O projeto tem três módulos. Toda regra de negócio fica na **api**. **web** e 
 - CRUD de **produtos**, sempre ligados a uma categoria.
 - CRUD de **mesas**, com a ocupação atual de cada uma.
 - Visualização dos **pedidos** e cancelamento quando necessário.
-- Gestão de **usuários**: criar, editar role, desativar e excluir.
+- Gestão de **usuários**: criar, editar role e excluir.
 
 ### mobile
 
@@ -39,8 +39,8 @@ O projeto tem três módulos. Toda regra de negócio fica na **api**. **web** e 
 
 **Painel da cozinha**
 
-- Ver a fila de pedidos `PENDENTE` e `EM_PREPARO`.
-- Iniciar o preparo (`EM_PREPARO`) e marcar o pedido como `FINALIZADO`.
+- Ver a fila de pedidos `PENDING` e `IN_PREPARATION`.
+- Iniciar o preparo (`IN_PREPARATION`) e marcar o pedido como `FINISHED`.
 - Cancelar um pedido que ainda não foi finalizado (ex.: falta de ingrediente).
 - Ver o histórico dos pedidos do dia.
 
@@ -56,7 +56,6 @@ O projeto tem três módulos. Toda regra de negócio fica na **api**. **web** e 
 - Todo uso do sistema exige login. Não há ações anônimas.
 - Depois do login, a api sabe em cada ação quem é o usuário e qual é a sua role.
 - A api recusa a ação quando o usuário não está autenticado e também quando está autenticado mas a role não tem permissão.
-- Usuários desativados não conseguem fazer login.
 
 ## Modelo de domínio
 
@@ -64,7 +63,7 @@ O projeto tem três módulos. Toda regra de negócio fica na **api**. **web** e 
 Categoria 1 ──── N Produto
 Mesa      1 ──── N Pedido
 Pedido    1 ──── N ItemPedido N ──── 1 Produto
-Usuario   (role: ADMIN | GARCOM | COZINHA) 1 ──── N Pedido (garçom que anotou)
+Usuario   (role: ADMIN | WAITER | KITCHEN) 1 ──── N Pedido (garçom que anotou)
 ```
 
 - **Categoria**: agrupa produtos (ex.: Bebidas, Pratos, Sobremesas).
@@ -72,67 +71,80 @@ Usuario   (role: ADMIN | GARCOM | COZINHA) 1 ──── N Pedido (garçom que 
 - **Mesa**: entidade própria, identificada por um número único. Uma mesa pode ter vários pedidos ao longo do tempo, mas **só um ativo por vez** (ver [Ocupação de mesas](#ocupação-de-mesas)).
 - **Pedido**: precisa de **uma** mesa, é registrado por um garçom e tem **um ou mais** itens e um status.
 - **ItemPedido**: liga um produto a um pedido, com quantidade.
-- **Usuario**: pessoa que usa o sistema, com **uma** das três roles e um indicador de ativo/inativo.
+- **Usuario**: pessoa que usa o sistema. Tem nome, nome de usuário (único, usado no login), senha e **uma** das três roles. Não há e-mail.
+
+### Nomes no código
+
+Todo o código é em inglês: **rotas**, **models**, **roles** (`ADMIN`, `WAITER`, `KITCHEN`) e **status** (`PENDING`, `IN_PREPARATION`, `FINISHED`, `SENT`, `CANCELED`). Esta spec e a interface continuam em português.
+
+| Domínio      | Model       |
+| ------------ | ----------- |
+| `Categoria`  | `Category`  |
+| `Produto`    | `Product`   |
+| `Mesa`       | `Table`     |
+| `Pedido`     | `Order`     |
+| `ItemPedido` | `OrderItem` |
+| `Usuario`    | `User`      |
 
 ## Máquina de status do pedido
 
 ```
                 ┌───────────┐  cozinha   ┌────────────┐  cozinha   ┌────────────┐  garçom   ┌─────────┐
-  garçom cria → │ PENDENTE  │ ─────────> │ EM_PREPARO │ ─────────> │ FINALIZADO │ ────────> │ ENVIADO │
+  garçom cria → │ PENDING  │ ─────────> │ IN_PREPARATION │ ─────────> │ FINISHED │ ────────> │ SENT │
                 └───────────┘            └────────────┘            └────────────┘           └─────────┘
                       │                        │
                       │ garçom / cozinha /     │ garçom / cozinha /
                       │ admin                  │ admin
                       ▼                        ▼
                 ┌──────────────────────────────────┐
-                │            CANCELADO             │
+                │            CANCELED             │
                 └──────────────────────────────────┘
 ```
 
-| Status       | Significado                                          | Ocupa a mesa | Terminal |
-| ------------ | ---------------------------------------------------- | :----------: | :------: |
-| `PENDENTE`   | Anotado pelo garçom, aguardando a cozinha.           |      ✅      |          |
-| `EM_PREPARO` | A cozinha começou a preparar.                        |      ✅      |          |
-| `FINALIZADO` | Preparo concluído, aguardando o garçom levar à mesa. |              |          |
-| `ENVIADO`    | Entregue na mesa.                                    |              |    ✅    |
-| `CANCELADO`  | Cancelado antes de ficar pronto.                     |              |    ✅    |
+| Status           | Significado                                          | Ocupa a mesa | Terminal |
+| ---------------- | ---------------------------------------------------- | :----------: | :------: |
+| `PENDING`        | Anotado pelo garçom, aguardando a cozinha.           |      ✅      |          |
+| `IN_PREPARATION` | A cozinha começou a preparar.                        |      ✅      |          |
+| `FINISHED`       | Preparo concluído, aguardando o garçom levar à mesa. |              |          |
+| `SENT`           | Entregue na mesa.                                    |              |    ✅    |
+| `CANCELED`       | Cancelado antes de ficar pronto.                     |              |    ✅    |
 
-Um pedido é **ativo** enquanto está em `PENDENTE` ou `EM_PREPARO`.
+Um pedido é **ativo** enquanto está em `PENDING` ou `IN_PREPARATION`.
 
 ### Transições permitidas
 
-| De           | Para         | Quem pode              |
-| ------------ | ------------ | ---------------------- |
-| —            | `PENDENTE`   | GARCOM                 |
-| `PENDENTE`   | `EM_PREPARO` | COZINHA                |
-| `EM_PREPARO` | `FINALIZADO` | COZINHA                |
-| `FINALIZADO` | `ENVIADO`    | GARCOM                 |
-| `PENDENTE`   | `CANCELADO`  | GARCOM, COZINHA, ADMIN |
-| `EM_PREPARO` | `CANCELADO`  | GARCOM, COZINHA, ADMIN |
+| De               | Para             | Quem pode              |
+| ---------------- | ---------------- | ---------------------- |
+| —                | `PENDING`        | WAITER                 |
+| `PENDING`        | `IN_PREPARATION` | KITCHEN                |
+| `IN_PREPARATION` | `FINISHED`       | KITCHEN                |
+| `FINISHED`       | `SENT`           | WAITER                 |
+| `PENDING`        | `CANCELED`       | WAITER, KITCHEN, ADMIN |
+| `IN_PREPARATION` | `CANCELED`       | WAITER, KITCHEN, ADMIN |
 
-Qualquer transição fora dessa tabela é rejeitada pela api. Um pedido `FINALIZADO` não pode mais ser cancelado, e status terminais não mudam.
+Qualquer transição fora dessa tabela é rejeitada pela api. Um pedido `FINISHED` não pode mais ser cancelado, e status terminais não mudam.
 
 ## Ocupação de mesas
 
-- Uma mesa está **ocupada** enquanto tiver um pedido ativo (`PENDENTE` ou `EM_PREPARO`) e **livre** caso contrário.
+- Uma mesa está **ocupada** enquanto tiver um pedido ativo (`PENDING` ou `IN_PREPARATION`) e **livre** caso contrário.
 - A ocupação é calculada a partir dos pedidos, não é um campo editado à mão.
 - A api rejeita a criação de um pedido em mesa ocupada, venha de qualquer garçom.
-- A mesa volta a ficar livre quando o pedido ativo é `FINALIZADO` ou `CANCELADO`.
+- A mesa volta a ficar livre quando o pedido ativo é `FINISHED` ou `CANCELED`.
 
 ## Roles e permissões
 
-| Ação                                        | ADMIN | GARCOM | COZINHA |
-| ------------------------------------------- | :---: | :----: | :-----: |
-| Gerenciar categorias, produtos e mesas      |  ✅   |        |         |
-| Gerenciar usuários                          |  ✅   |        |         |
-| Visualizar todos os pedidos                 |  ✅   |        |   ✅    |
-| Visualizar os próprios pedidos              |       |   ✅   |         |
-| Ver mesas livres e ocupadas                 |  ✅   |   ✅   |         |
-| Anotar pedido em uma mesa livre             |       |   ✅   |         |
-| Iniciar preparo / finalizar pedido          |       |        |   ✅    |
-| Marcar pedido como enviado                  |       |   ✅   |         |
-| Cancelar pedido (`PENDENTE` / `EM_PREPARO`) |  ✅   |   ✅   |   ✅    |
-| Ver histórico de pedidos do dia             |  ✅   |        |   ✅    |
+| Ação                                           | ADMIN | WAITER | KITCHEN |
+| ---------------------------------------------- | :---: | :----: | :-----: |
+| Gerenciar categorias, produtos e mesas         |  ✅   |        |         |
+| Gerenciar usuários                             |  ✅   |        |         |
+| Visualizar todos os pedidos                    |  ✅   |        |   ✅    |
+| Visualizar os próprios pedidos                 |       |   ✅   |         |
+| Ver mesas livres e ocupadas                    |  ✅   |   ✅   |         |
+| Anotar pedido em uma mesa livre                |       |   ✅   |         |
+| Iniciar preparo / finalizar pedido             |       |        |   ✅    |
+| Marcar pedido como enviado                     |       |   ✅   |         |
+| Cancelar pedido (`PENDING` / `IN_PREPARATION`) |  ✅   |   ✅   |   ✅    |
+| Ver histórico de pedidos do dia                |  ✅   |        |   ✅    |
 
 A api é quem garante essas permissões, a partir da role do usuário autenticado. Esconder botões nos clientes não basta.
 
@@ -140,9 +152,9 @@ A api é quem garante essas permissões, a partir da role do usuário autenticad
 
 1. O **admin** (web) cadastra as categorias, os produtos e as mesas.
 2. O **admin** cria os usuários de garçom e cozinha.
-3. O **garçom** (mobile) faz login, escolhe uma mesa livre, adiciona itens e envia o pedido. O pedido fica `PENDENTE` e a mesa fica ocupada.
-4. A **cozinha** (mobile) pega o pedido da fila (`EM_PREPARO`) e, ao terminar, marca como `FINALIZADO`. A mesa fica livre.
-5. O **garçom** confere no app que o pedido está pronto, leva à mesa e marca como `ENVIADO`.
+3. O **garçom** (mobile) faz login, escolhe uma mesa livre, adiciona itens e envia o pedido. O pedido fica `PENDING` e a mesa fica ocupada.
+4. A **cozinha** (mobile) pega o pedido da fila (`IN_PREPARATION`) e, ao terminar, marca como `FINISHED`. A mesa fica livre.
+5. O **garçom** confere no app que o pedido está pronto, leva à mesa e marca como `SENT`.
 6. O pedido aparece no histórico do dia, visível para a cozinha e o admin.
 
 ## Regras de negócio
@@ -153,7 +165,7 @@ A api é quem garante essas permissões, a partir da role do usuário autenticad
 - Uma mesa tem no máximo um pedido ativo.
 - Todo usuário tem exatamente uma role.
 - Mudanças de status seguem só as transições permitidas acima.
-- Depois de enviado para produção (criado como `PENDENTE`), o pedido não pode ser editado: não é possível adicionar, remover ou alterar itens, nem trocar a mesa. Para corrigir, o pedido é cancelado e um novo é anotado. O cancelamento libera a mesa, então o novo pedido pode ser feito na mesma mesa.
+- Depois de enviado para produção (criado como `PENDING`), o pedido não pode ser editado: não é possível adicionar, remover ou alterar itens, nem trocar a mesa. Para corrigir, o pedido é cancelado e um novo é anotado. O cancelamento libera a mesa, então o novo pedido pode ser feito na mesma mesa.
 - O "histórico do dia" considera os pedidos criados na data atual, em qualquer status.
 
 ## Regras de exclusão
@@ -183,5 +195,5 @@ Categoria ──> Produtos ──> ItensPedido desses produtos ──> Pedidos q
 ### Usuário
 
 1. Um usuário que nunca anotou pedidos pode ser excluído.
-2. Um usuário com pedidos não pode ser excluído, só **desativado**. Assim o histórico mantém quem anotou cada pedido.
-3. O admin não pode excluir nem desativar a si mesmo.
+2. Um usuário com pedidos não pode ser excluído. Assim o histórico mantém quem anotou cada pedido.
+3. O admin não pode excluir a si mesmo.

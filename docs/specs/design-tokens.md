@@ -22,7 +22,7 @@ Este documento descreve a linguagem visual compartilhada entre **web** e **mobil
 ```
 Primitivos ──────────> Semânticos (theme.light / theme.dark) ──────────> Componentes
 color.brasa.600        theme.light.action.primary.bg                     component.button.*
-space.4, radius.md     theme.*.status.PENDENTE.bg                        component.ticket.*
+space.4, radius.md     theme.*.status.PENDING.bg                        component.ticket.*
 ```
 
 ## Temas
@@ -36,15 +36,15 @@ Os dois temas têm exatamente as mesmas chaves. Componentes referenciam a chave 
 
 ## Cores primitivas
 
-| Paleta       | Papel                                                                          |
-| ------------ | ------------------------------------------------------------------------------ |
-| `brasa`      | Marca. Ações primárias, destaque, mesa ocupada, role COZINHA.                  |
-| `sal`        | Neutros quentes: superfícies, textos, bordas, status ENVIADO.                  |
-| `manjericao` | Sucesso, mesa livre, status FINALIZADO.                                        |
-| `acafrao`    | Atenção, status PENDENTE.                                                      |
-| `anil`       | Informação, status EM_PREPARO, role GARCOM.                                    |
-| `pimenta`    | Erro, ação destrutiva, status CANCELADO. Carmim, distinto do laranja da marca. |
-| `berinjela`  | Só para a role ADMIN.                                                          |
+| Paleta       | Papel                                                                         |
+| ------------ | ----------------------------------------------------------------------------- |
+| `brasa`      | Marca. Ações primárias, destaque, mesa ocupada, role KITCHEN.                 |
+| `sal`        | Neutros quentes: superfícies, textos, bordas, status SENT.                    |
+| `manjericao` | Sucesso, mesa livre, status FINISHED.                                         |
+| `acafrao`    | Atenção, status PENDING.                                                      |
+| `anil`       | Informação, status IN_PREPARATION, role WAITER.                               |
+| `pimenta`    | Erro, ação destrutiva, status CANCELED. Carmim, distinto do laranja da marca. |
+| `berinjela`  | Só para a role ADMIN.                                                         |
 
 | Tom | brasa     | sal       | manjericao | acafrao   | anil      | pimenta   | berinjela |
 | --- | --------- | --------- | ---------- | --------- | --------- | --------- | --------- |
@@ -142,13 +142,13 @@ Cada grupo tem `bg`, `fg`, `border` e `solid` (ícones, barras, pontos).
 
 Segue a [máquina de status](overview.md#máquina-de-status-do-pedido). `solid` é a faixa lateral do ticket da cozinha e o ponto do badge.
 
-| Status       | Paleta     | light (bg / fg / border / solid) | dark (bg / fg / border / solid) |
-| ------------ | ---------- | -------------------------------- | ------------------------------- |
-| `PENDENTE`   | acafrao    | 100 / 800 / 300 / 500            | 950 / 300 / 700 / 400           |
-| `EM_PREPARO` | anil       | 100 / 800 / 300 / 600            | 950 / 300 / 700 / 400           |
-| `FINALIZADO` | manjericao | 100 / 800 / 300 / 600            | 950 / 300 / 700 / 400           |
-| `ENVIADO`    | sal        | 100 / 700 / 300 / 500            | 800 / 300 / 700 / 400           |
-| `CANCELADO`  | pimenta    | 50 / 700 / 200 / 500             | 950 / 300 / 800 / 400           |
+| Status           | Paleta     | light (bg / fg / border / solid) | dark (bg / fg / border / solid) |
+| ---------------- | ---------- | -------------------------------- | ------------------------------- |
+| `PENDING`        | acafrao    | 100 / 800 / 300 / 500            | 950 / 300 / 700 / 400           |
+| `IN_PREPARATION` | anil       | 100 / 800 / 300 / 600            | 950 / 300 / 700 / 400           |
+| `FINISHED`       | manjericao | 100 / 800 / 300 / 600            | 950 / 300 / 700 / 400           |
+| `SENT`           | sal        | 100 / 700 / 300 / 500            | 800 / 300 / 700 / 400           |
+| `CANCELED`       | pimenta    | 50 / 700 / 200 / 500             | 950 / 300 / 800 / 400           |
 
 Lógica das cores: âmbar = esperando, azul = em andamento, verde = pronto para o garçom buscar, neutro = encerrado sem pendência, vermelho = cancelado.
 
@@ -166,8 +166,8 @@ A ocupação é calculada pela api (ver [Ocupação de mesas](overview.md#ocupa�
 | Role      | Paleta    | light (bg / fg) | dark (bg / fg) |
 | --------- | --------- | --------------- | -------------- |
 | `ADMIN`   | berinjela | 100 / 700       | 950 / 300      |
-| `GARCOM`  | anil      | 100 / 700       | 950 / 300      |
-| `COZINHA` | brasa     | 100 / 800       | 950 / 300      |
+| `WAITER`  | anil      | 100 / 700       | 950 / 300      |
+| `KITCHEN` | brasa     | 100 / 800       | 950 / 300      |
 
 Badges de role e de status aparecem em contextos diferentes (gestão de usuários vs. pedidos), então a repetição de paletas entre eles não causa confusão.
 
@@ -340,7 +340,7 @@ O tema claro usa sombras com tom quente (`sal.950`); o escuro usa preto mais den
 | `sheet-exit`    | base    | accelerate | Bottom sheet descendo.                                                   |
 | `status-change` | base    | spring     | Troca de cor e pop do badge quando o pedido muda de status.              |
 | `ticket-enter`  | slow    | decelerate | Pedido novo entrando na fila da cozinha (slide de `distance.lg` + fade). |
-| `ticket-exit`   | base    | accelerate | Ticket saindo da fila ao ser `FINALIZADO` ou `CANCELADO`.                |
+| `ticket-exit`   | base    | accelerate | Ticket saindo da fila ao ser `FINISHED` ou `CANCELED`.                   |
 | `page`          | slower  | standard   | Navegação entre telas.                                                   |
 
 Todas com `delay` 0ms.
@@ -402,8 +402,8 @@ Com `prefers-reduced-motion` (web) ou Reduce Motion (mobile) ativo: trocar slide
 
 ### Como os componentes de domínio usam as cores
 
-- **Badge de status**: fundo `status.<STATUS>.bg`, texto `status.<STATUS>.fg`, ponto `status.<STATUS>.solid`, rótulo em caixa alta (`PENDENTE`, `EM PREPARO`...).
+- **Badge de status**: fundo `status.<STATUS>.bg`, texto `status.<STATUS>.fg`, ponto `status.<STATUS>.solid`, rótulo em caixa alta (`PENDING`, `EM PREPARO`...).
 - **Tile de mesa**: fundo `mesa.<estado>.bg`, borda `mesa.<estado>.border`, número em `mesa.<estado>.fg`, indicador circular em `mesa.<estado>.indicator` e o texto "Livre"/"Ocupada".
-- **Ticket da cozinha**: fundo `bg.surface`, faixa lateral esquerda de `stripeWidth` em `status.<STATUS>.solid`, número da mesa em `numeric.mesa`, itens em `ticket.item` com quantidade em `numeric.quantidade`, tempo desde a criação em `numeric.pedido`. Pedido `PENDENTE` recém-chegado pode pulsar (`duration.pulse`, `easing.linear`).
+- **Ticket da cozinha**: fundo `bg.surface`, faixa lateral esquerda de `stripeWidth` em `status.<STATUS>.solid`, número da mesa em `numeric.mesa`, itens em `ticket.item` com quantidade em `numeric.quantidade`, tempo desde a criação em `numeric.pedido`. Pedido `PENDING` recém-chegado pode pulsar (`duration.pulse`, `easing.linear`).
 - **Badge de role**: fundo `role.<ROLE>.bg`, texto `role.<ROLE>.fg`.
 - **Confirmação de exclusão** (web): `modal` com botão `action.danger` e a contagem de registros que serão removidos (ver [Regras de exclusão](overview.md#regras-de-exclusão)).

@@ -54,7 +54,7 @@ pnpm build   # build de todos os apps via Turborepo
 - Orquestração de tarefas: **Turborepo** (`turbo.json`).
 - **ESLint** e **Prettier** têm uma única configuração, na raiz (`eslint.config.mjs` e `prettier.config.mjs`). Os apps não criam configs próprias; se um app precisar de regra específica, ela entra na config da raiz, com escopo por `files`, e com aprovação.
 - Fim de linha **LF** em todos os arquivos (`.editorconfig` e `.gitattributes`). Codificação UTF-8, indentação de 2 espaços.
-- Idioma: termos de domínio seguem as specs (`Pedido`, `Mesa`, `PENDENTE`, `EM_PREPARO`...). Documentação em português.
+- Idioma: todo o código (models, rotas, roles, status, nomes de arquivos e identificadores) é em inglês, conforme a tabela "Nomes no código" de [`overview.md`](docs/specs/overview.md) (`Order`, `Table`, `PENDING`, `IN_PREPARATION`...). Documentação em português.
 
 | Comando             | O que faz                                        |
 | ------------------- | ------------------------------------------------ |

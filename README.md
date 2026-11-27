@@ -53,13 +53,13 @@ sequenceDiagram
     A->>P: Cadastra categorias, produtos e mesas
     A->>P: Cria os usuários de garçom e cozinha
     G->>P: Escolhe uma mesa livre e envia o pedido
-    Note over P: Pedido PENDENTE · mesa ocupada
+    Note over P: Pedido PENDING · mesa ocupada
     C->>P: Pega o pedido da fila
-    Note over P: Pedido EM_PREPARO
+    Note over P: Pedido IN_PREPARATION
     C->>P: Termina o preparo
-    Note over P: Pedido FINALIZADO · mesa livre
+    Note over P: Pedido FINISHED · mesa livre
     G->>P: Leva à mesa e marca a entrega
-    Note over P: Pedido ENVIADO · entra no histórico do dia
+    Note over P: Pedido SENT · entra no histórico do dia
 ```
 
 1. O **admin** monta o restaurante no sistema: categorias, produtos do cardápio e mesas.
@@ -78,14 +78,14 @@ Todo pedido passa por uma sequência fixa de estados. Nenhum atalho é permitido
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> PENDENTE: garçom envia
-    PENDENTE --> EM_PREPARO: cozinha inicia
-    EM_PREPARO --> FINALIZADO: cozinha finaliza
-    FINALIZADO --> ENVIADO: garçom entrega
-    PENDENTE --> CANCELADO
-    EM_PREPARO --> CANCELADO
-    ENVIADO --> [*]
-    CANCELADO --> [*]
+    [*] --> PENDING: garçom envia
+    PENDING --> IN_PREPARATION: cozinha inicia
+    IN_PREPARATION --> FINISHED: cozinha finaliza
+    FINISHED --> SENT: garçom entrega
+    PENDING --> CANCELED
+    IN_PREPARATION --> CANCELED
+    SENT --> [*]
+    CANCELED --> [*]
 ```
 
 | Status            | O que significa                           |
