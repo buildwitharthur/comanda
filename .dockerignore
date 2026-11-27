@@ -1,0 +1,15 @@
+# Contexto do build do Docker (raiz do monorepo): o que NÃO é enviado para dentro da imagem.
+
+# Dependências e artefatos: são gerados dentro da imagem.
+**/node_modules
+**/dist
+**/.turbo
+
+# Variáveis de ambiente (segredos): são passadas no `docker run`, nunca copiadas para a imagem.
+**/.env*
+
+# Testes não entram no build de produção.
+**/*.spec.ts
+
+.git
+docs
