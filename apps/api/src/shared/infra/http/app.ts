@@ -1,5 +1,11 @@
 import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
+import {
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from 'fastify-type-provider-zod';
+import { routes } from './routes/index.js';
 
 export const buildApp = () => {
   const isProduction = process.env.NODE_ENV === 'production';
@@ -17,7 +23,12 @@ export const buildApp = () => {
             },
           },
         },
-  });
+  }).withTypeProvider<ZodTypeProvider>();
+
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
+
+  app.register(routes);
 
   return app;
 };
