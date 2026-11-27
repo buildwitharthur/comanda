@@ -66,8 +66,8 @@ Pedido    1 ──── N ItemPedido N ──── 1 Produto
 Usuario   (role: ADMIN | WAITER | KITCHEN) 1 ──── N Pedido (garçom que anotou)
 ```
 
-- **Categoria**: agrupa produtos (ex.: Bebidas, Pratos, Sobremesas).
-- **Produto**: item do cardápio. Precisa ter exatamente **uma** categoria.
+- **Categoria**: agrupa produtos (ex.: Bebidas, Pratos, Sobremesas). Tem um nome único, normalizado em minúsculas.
+- **Produto**: item do cardápio. Precisa ter exatamente **uma** categoria. Tem nome único (normalizado em minúsculas), descrição opcional e preço (guardado em centavos).
 - **Mesa**: entidade própria, identificada por um número único. Uma mesa pode ter vários pedidos ao longo do tempo, mas **só um ativo por vez** (ver [Ocupação de mesas](#ocupação-de-mesas)).
 - **Pedido**: precisa de **uma** mesa, é registrado por um garçom e tem **um ou mais** itens e um status.
 - **ItemPedido**: liga um produto a um pedido, com quantidade.
