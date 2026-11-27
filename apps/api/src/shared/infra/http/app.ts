@@ -5,6 +5,7 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
+import { errorHandler } from './plugin/error-handler.js';
 import { routes } from './routes/index.js';
 
 export const buildApp = () => {
@@ -28,6 +29,7 @@ export const buildApp = () => {
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
+  app.register(errorHandler);
   app.register(routes);
 
   return app;
