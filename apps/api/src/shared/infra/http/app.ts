@@ -7,6 +7,8 @@ import {
 } from 'fastify-type-provider-zod';
 import { env } from '../config/env/index.js';
 import { errorHandler } from './plugin/error-handler.js';
+import { cors } from './plugin/cors.js';
+import { rateLimit } from './plugin/rate-limit.js';
 import { jwt } from './plugin/jwt.js';
 import { docs } from './plugin/docs.js';
 import { routes } from './routes/index.js';
@@ -33,6 +35,8 @@ export const buildApp = () => {
   app.setSerializerCompiler(serializerCompiler);
 
   app.register(errorHandler);
+  app.register(cors);
+  app.register(rateLimit);
   app.register(docs);
   app.register(jwt);
   app.register(routes);

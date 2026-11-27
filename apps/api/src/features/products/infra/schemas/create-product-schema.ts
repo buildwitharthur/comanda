@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { productSchema } from './product-schema.js';
 
 export const createProductBodySchema = z.object({
   name: z.string().trim().toLowerCase().min(1).meta({ example: 'suco de laranja' }),
@@ -16,6 +17,4 @@ export const createProductBodySchema = z.object({
   categoryId: z.string().min(1).meta({ example: 'b7c1f0a2-3d4e-4f56-8a9b-0c1d2e3f4a5b' }),
 });
 
-export const createProductResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const createProductResponseSchema = productSchema;

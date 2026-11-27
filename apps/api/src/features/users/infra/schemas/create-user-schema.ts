@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { publicUserSchema } from './public-user-schema.js';
 
 export const createUserBodySchema = z.object({
   name: z.string().min(1).meta({ example: 'Maria Silva' }),
@@ -7,6 +8,4 @@ export const createUserBodySchema = z.object({
   role: z.enum(['ADMIN', 'WAITER', 'KITCHEN']).meta({ example: 'WAITER' }),
 });
 
-export const createUserResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const createUserResponseSchema = publicUserSchema;

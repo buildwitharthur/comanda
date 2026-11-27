@@ -1,5 +1,3 @@
-import { z } from 'zod';
+import { productSchema } from './product-schema.js';
 
-export const getProductResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const getProductResponseSchema = productSchema;

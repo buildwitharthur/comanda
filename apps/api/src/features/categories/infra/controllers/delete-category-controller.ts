@@ -1,8 +1,12 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
+import { DeleteCategoryUseCase } from '../../application/use-cases/delete-category-use-case.js';
+import { DrizzleCategoryRepository } from '../repositories/drizzle/drizzle-category-repository.js';
 import { categoryIdParamSchema } from '../schemas/category-id-param-schema.js';
 import { deleteCategoryResponseSchema } from '../schemas/delete-category-schema.js';
 
 export const deleteCategoryController: FastifyPluginAsyncZod = async (app) => {
+  const deleteCategoryUseCase = new DeleteCategoryUseCase(new DrizzleCategoryRepository());
+
   app.delete(
     '/',
     {
@@ -12,6 +16,10 @@ export const deleteCategoryController: FastifyPluginAsyncZod = async (app) => {
         response: { 204: deleteCategoryResponseSchema },
       },
     },
-    async (_request, reply) => reply.code(204).send(null),
+    async (request, reply) => {
+      await deleteCategoryUseCase.execute({ id: request.params.id });
+
+      return reply.code(204).send(null);
+    },
   );
 };

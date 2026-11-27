@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { publicUserSchema } from './public-user-schema.js';
 
 export const updateUserBodySchema = z
   .object({
@@ -11,6 +12,4 @@ export const updateUserBodySchema = z
     message: 'Informe ao menos um campo para atualizar',
   });
 
-export const updateUserResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const updateUserResponseSchema = publicUserSchema;

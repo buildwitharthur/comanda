@@ -1,5 +1,3 @@
-import { z } from 'zod';
+import { publicUserSchema } from './public-user-schema.js';
 
-export const getUserResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const getUserResponseSchema = publicUserSchema;

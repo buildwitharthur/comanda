@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { publicUserSchema } from './public-user-schema.js';
 
 export const loginBodySchema = z.object({
   username: z.string().min(1).meta({ example: 'maria.silva' }),
@@ -6,5 +7,6 @@ export const loginBodySchema = z.object({
 });
 
 export const loginResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
+  token: z.string().meta({ example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...' }),
+  user: publicUserSchema,
 });

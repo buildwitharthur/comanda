@@ -1,5 +1,4 @@
 import { z } from 'zod';
+import { tableSchema } from './table-schema.js';
 
-export const listTablesResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const listTablesResponseSchema = z.array(tableSchema);

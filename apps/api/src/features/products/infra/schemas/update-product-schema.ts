@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { productSchema } from './product-schema.js';
 
 export const updateProductBodySchema = z
   .object({
@@ -21,6 +22,4 @@ export const updateProductBodySchema = z
     message: 'Informe ao menos um campo para atualizar',
   });
 
-export const updateProductResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const updateProductResponseSchema = productSchema;

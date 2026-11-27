@@ -1,5 +1,4 @@
 import { z } from 'zod';
+import { categorySchema } from './category-schema.js';
 
-export const listCategoriesResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const listCategoriesResponseSchema = z.array(categorySchema);

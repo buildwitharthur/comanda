@@ -1,9 +1,8 @@
 import { z } from 'zod';
+import { tableSchema } from './table-schema.js';
 
 export const createTableBodySchema = z.object({
   number: z.number().int().positive().meta({ example: 12 }),
 });
 
-export const createTableResponseSchema = z.object({
-  ok: z.literal(true).meta({ example: true }),
-});
+export const createTableResponseSchema = tableSchema;
