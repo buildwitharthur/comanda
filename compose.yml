@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: comanda-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: comanda
+      POSTGRES_PASSWORD: comanda
+      POSTGRES_DB: comanda
+    ports:
+      - '5432:5432'
+    volumes:
+      - comanda-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  comanda-postgres-data:
