@@ -1,0 +1,28 @@
+{
+  "name": "Comanda",
+  "short_name": "Comanda",
+  "description": "Do salão à cozinha, sem papel. Gestão de mesas, pedidos e cozinha.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#C94A0C",
+  "background_color": "#F8F6F3",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
