@@ -50,6 +50,9 @@ RUN pnpm install --prod --frozen-lockfile --filter @comanda/api
 
 COPY --from=build /app/apps/api/dist apps/api/dist
 
+# SQL das migrations, lido pelo dist/.../migrate.js (comando "pnpm db:migrate:prod").
+COPY apps/api/drizzle apps/api/drizzle
+
 WORKDIR /app/apps/api
 
 # Roda sem root, com o usuário "node" que já vem na imagem oficial.
