@@ -1,5 +1,6 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
+import { categoriesRoutes } from '../../../../features/categories/infra/routes/categories-routes.js';
 import { authRoutes } from '../../../../features/users/infra/routes/auth-routes.js';
 import { usersRoutes } from '../../../../features/users/infra/routes/users-routes.js';
 
@@ -7,6 +8,7 @@ import { usersRoutes } from '../../../../features/users/infra/routes/users-route
 export const routes: FastifyPluginAsyncZod = async (app) => {
   app.register(authRoutes, { prefix: '/auth' });
   app.register(usersRoutes, { prefix: '/users' });
+  app.register(categoriesRoutes, { prefix: '/categories' });
 
   app.get(
     '/health',

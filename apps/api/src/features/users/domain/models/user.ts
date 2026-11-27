@@ -6,4 +6,6 @@ export interface User {
   username: string;
   passwordHash: string;
   role: UserRole;
+  createdAt: Date;
+  updatedAt: Date;
 }

@@ -7,4 +7,6 @@ export const toPublicUser = (user: User): PublicUser => ({
   name: user.name,
   username: user.username,
   role: user.role,
+  createdAt: user.createdAt,
+  updatedAt: user.updatedAt,
 });
