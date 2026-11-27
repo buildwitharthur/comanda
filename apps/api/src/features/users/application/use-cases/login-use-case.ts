@@ -1,14 +1,14 @@
-import type { HashAdapter } from '../../../../shared/domain/adapters/hash-adapter.js';
 import { UnauthorizedError } from '../../../../shared/domain/_errors/unauthorized-error.js';
-import type { User } from '../../domain/models/user.js';
+import type { HashAdapter } from '../../../../shared/domain/adapters/hash-adapter.js';
 import type { UserRepository } from '../../domain/repositories/user-repository.js';
+import { toPublicUser, type PublicUser } from '../mappers/to-public-user.js';
 
 export interface LoginInput {
   username: string;
   password: string;
 }
 
-export type LoginOutput = Omit<User, 'passwordHash'>;
+export type LoginOutput = PublicUser;
 
 export class LoginUseCase {
   constructor(
@@ -29,6 +29,6 @@ export class LoginUseCase {
       throw new UnauthorizedError('Usuário ou senha inválidos');
     }
 
-    return { id: user.id, name: user.name, username: user.username, role: user.role };
+    return toPublicUser(user);
   }
 }
