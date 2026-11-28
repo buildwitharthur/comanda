@@ -3,3 +3,6 @@ packages:
 allowBuilds:
   bcrypt: true
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@tanstack/router-generator@1.169.0'
+  - '@tanstack/router-plugin@1.170.0'

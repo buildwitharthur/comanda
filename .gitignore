@@ -7,11 +7,13 @@ build/
 coverage/
 .turbo/
 *.tsbuildinfo
+.tanstack/
 
 # Ambiente
 .env
 .env.*
 !.env.example
+*.local
 
 # Logs
 *.log

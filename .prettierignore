@@ -7,3 +7,6 @@ coverage
 .expo
 pnpm-lock.yaml
 *.svg
+
+# Gerado e formatado pelo TanStack Router (apps/web/tsr.config.json)
+routeTree.gen.ts
