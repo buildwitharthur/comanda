@@ -18,6 +18,7 @@ const sizes = {
   sm: 'h-(--component-button-height-sm) px-(--component-button-padding-x-sm)',
   md: 'h-(--component-button-height-md) px-(--component-button-padding-x-md)',
   lg: 'h-(--component-button-height-lg) px-(--component-button-padding-x-lg)',
+  icon: 'size-(--component-button-height-sm)',
 };
 
 type ButtonProps = React.ComponentProps<'button'> & {
