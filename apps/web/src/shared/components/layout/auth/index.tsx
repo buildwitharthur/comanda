@@ -58,15 +58,8 @@ export const AuthLayout = ({ children }: AuthLayoutProps) => {
         </header>
 
         <main className="flex flex-1 items-center justify-center py-10">
-          <div className="border-border-subtle from-bg-surface to-bg-canvas shadow-xl w-full max-w-md rounded-xl border bg-linear-to-b p-8">
-            {children}
-          </div>
+          <div className="w-full max-w-md">{children}</div>
         </main>
-
-        <footer className="typo-caption text-text-muted flex items-center justify-between gap-4">
-          <span>Gestão de mesas, pedidos e cozinha.</span>
-          <span>© {new Date().getFullYear()} Comanda</span>
-        </footer>
       </div>
 
       <aside className="bg-action-primary-bg text-text-on-primary shadow-inner relative hidden flex-col items-center justify-center gap-12 overflow-hidden p-16 lg:flex">
