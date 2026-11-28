@@ -624,6 +624,18 @@
 
   --default-transition-duration: 120ms;
   --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+  /* animações */
+  --animate-spinner: spinner-fade var(--duration-pulse) var(--ease-linear) infinite;
+
+  @keyframes spinner-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.15;
+    }
+  }
 }
 
 /* Tokens que mudam com o tema: inline para resolver no elemento (data-theme em qualquer nível). */
@@ -888,6 +900,12 @@
 /* ------------------------------------------------------------------ */
 
 @layer base {
+  #app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
   html {
     background-color: var(--theme-bg-canvas);
     color: var(--theme-text-primary);
