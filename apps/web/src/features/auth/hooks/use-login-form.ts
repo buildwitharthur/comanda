@@ -22,7 +22,7 @@ export const useLoginForm = () => {
     mutationFn: login,
     onSuccess: ({ token }) => {
       cookies.set(token);
-      navigate({ to: '/orders' });
+      navigate({ to: '/tables' });
     },
   });
 

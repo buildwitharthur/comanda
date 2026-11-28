@@ -13,7 +13,6 @@ import { Route as AuthRouteImport } from './routes/_auth';
 import { Route as ProtectedRouteImport } from './routes/_protected';
 import { Route as AuthIndexRouteImport } from './routes/_auth/index';
 import { Route as ProtectedCategoriesRouteImport } from './routes/_protected/categories';
-import { Route as ProtectedOrdersRouteImport } from './routes/_protected/orders';
 import { Route as ProtectedProductsRouteImport } from './routes/_protected/products';
 import { Route as ProtectedTablesRouteImport } from './routes/_protected/tables';
 import { Route as ProtectedUsersRouteImport } from './routes/_protected/users';
@@ -36,11 +35,6 @@ const ProtectedCategoriesRoute = ProtectedCategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => ProtectedRoute,
 } as any);
-const ProtectedOrdersRoute = ProtectedOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => ProtectedRoute,
-} as any);
 const ProtectedProductsRoute = ProtectedProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -60,7 +54,6 @@ const ProtectedUsersRoute = ProtectedUsersRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute;
   '/categories': typeof ProtectedCategoriesRoute;
-  '/orders': typeof ProtectedOrdersRoute;
   '/products': typeof ProtectedProductsRoute;
   '/tables': typeof ProtectedTablesRoute;
   '/users': typeof ProtectedUsersRoute;
@@ -68,7 +61,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute;
   '/categories': typeof ProtectedCategoriesRoute;
-  '/orders': typeof ProtectedOrdersRoute;
   '/products': typeof ProtectedProductsRoute;
   '/tables': typeof ProtectedTablesRoute;
   '/users': typeof ProtectedUsersRoute;
@@ -78,7 +70,6 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren;
   '/_protected': typeof ProtectedRouteWithChildren;
   '/_protected/categories': typeof ProtectedCategoriesRoute;
-  '/_protected/orders': typeof ProtectedOrdersRoute;
   '/_protected/products': typeof ProtectedProductsRoute;
   '/_protected/tables': typeof ProtectedTablesRoute;
   '/_protected/users': typeof ProtectedUsersRoute;
@@ -86,16 +77,14 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths:
-    '/' | '/categories' | '/orders' | '/products' | '/tables' | '/users';
+  fullPaths: '/' | '/categories' | '/products' | '/tables' | '/users';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/categories' | '/orders' | '/products' | '/tables' | '/users';
+  to: '/' | '/categories' | '/products' | '/tables' | '/users';
   id:
     | '__root__'
     | '/_auth'
     | '/_protected'
     | '/_protected/categories'
-    | '/_protected/orders'
     | '/_protected/products'
     | '/_protected/tables'
     | '/_protected/users'
@@ -137,13 +126,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedCategoriesRouteImport;
       parentRoute: typeof ProtectedRoute;
     };
-    '/_protected/orders': {
-      id: '/_protected/orders';
-      path: '/orders';
-      fullPath: '/orders';
-      preLoaderRoute: typeof ProtectedOrdersRouteImport;
-      parentRoute: typeof ProtectedRoute;
-    };
     '/_protected/products': {
       id: '/_protected/products';
       path: '/products';
@@ -180,7 +162,6 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren);
 
 interface ProtectedRouteChildren {
   ProtectedCategoriesRoute: typeof ProtectedCategoriesRoute;
-  ProtectedOrdersRoute: typeof ProtectedOrdersRoute;
   ProtectedProductsRoute: typeof ProtectedProductsRoute;
   ProtectedTablesRoute: typeof ProtectedTablesRoute;
   ProtectedUsersRoute: typeof ProtectedUsersRoute;
@@ -188,7 +169,6 @@ interface ProtectedRouteChildren {
 
 const ProtectedRouteChildren: ProtectedRouteChildren = {
   ProtectedCategoriesRoute: ProtectedCategoriesRoute,
-  ProtectedOrdersRoute: ProtectedOrdersRoute,
   ProtectedProductsRoute: ProtectedProductsRoute,
   ProtectedTablesRoute: ProtectedTablesRoute,
   ProtectedUsersRoute: ProtectedUsersRoute,

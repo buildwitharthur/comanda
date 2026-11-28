@@ -17,7 +17,7 @@ export const Route = createFileRoute('/_auth')({
       return;
     }
 
-    throw redirect({ to: '/orders' });
+    throw redirect({ to: '/tables' });
   },
   component: () => (
     <AuthLayout>

@@ -3,7 +3,6 @@ import type { Session } from '#/shared/api/get-session';
 import { UserMenu } from '#/shared/components/layout/protected/user-menu';
 
 const navItems = [
-  { to: '/orders', label: 'Pedidos' },
   { to: '/tables', label: 'Mesas' },
   { to: '/products', label: 'Produtos' },
   { to: '/categories', label: 'Categorias' },
