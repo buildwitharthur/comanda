@@ -637,6 +637,7 @@
     }
   }
 
+  --animate-skeleton: spinner-fade var(--duration-pulse) var(--ease-linear) infinite alternate;
   --animate-fade-in: fade-in var(--transition-fade-in);
   --animate-fade-out: fade-out var(--transition-fade-out);
   --animate-dialog-in: dialog-in var(--transition-fade-in);

@@ -1,4 +1,4 @@
-import { AuthForm } from '#/features/auth/components/ui/form';
+import { AuthForm } from '#/features/auth/components/ui/auth-form';
 
 export const AuthPage = () => {
   return (

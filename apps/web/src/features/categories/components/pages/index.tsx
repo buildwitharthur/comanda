@@ -1,3 +1,8 @@
+import { Suspense } from 'react';
+import {
+  CategoriesList,
+  CategoriesListSkeleton,
+} from '#/features/categories/components/ui/categories-list';
 import { CategoryFormDialog } from '#/features/categories/components/ui/category-form-dialog';
 import { Button } from '#/shared/components/ui/primitives/button';
 
@@ -12,6 +17,10 @@ export const CategoriesPage = () => {
 
         <CategoryFormDialog trigger={<Button>Nova categoria</Button>} />
       </header>
+
+      <Suspense fallback={<CategoriesListSkeleton />}>
+        <CategoriesList />
+      </Suspense>
     </div>
   );
 };
