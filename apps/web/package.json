@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
+    "generate:api": "openapi-typescript http://localhost:8080/openapi.yml -o src/shared/types/api.d.ts && prettier --write src/shared/types/api.d.ts",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -32,6 +33,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "openapi-typescript": "^7.13.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
   },
