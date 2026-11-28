@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FormProvider } from 'react-hook-form';
-import type { Category } from '#/features/categories/api/list-categories';
+import type { Category } from '#/shared/api/list-categories';
 import { useCategoryForm } from '#/features/categories/hooks/use-category-form';
 import { InputField } from '#/shared/components/ui/fields/input-field';
 import { SubmitButton } from '#/shared/components/ui/fields/submit-button';

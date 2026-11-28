@@ -1,6 +1,6 @@
 import { CategoryFormDialog } from '#/features/categories/components/ui/category-form-dialog';
 import { DeleteCategoryDialog } from '#/features/categories/components/ui/delete-category-dialog';
-import { useCategories } from '#/features/categories/hooks/use-categories';
+import { useCategories } from '#/shared/hooks/use-categories';
 import { Button } from '#/shared/components/ui/primitives/button';
 import {
   Table,

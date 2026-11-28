@@ -52,7 +52,7 @@ export const SelectContent = ({
       position={position}
       sideOffset={sideOffset}
       className={cn(
-        'bg-bg-surface-raised text-text-primary border-border-subtle shadow-dropdown z-(--z-index-dropdown) rounded-lg border p-1',
+        'bg-bg-surface-raised text-text-primary border-border-subtle shadow-dropdown z-(--z-index-modal) rounded-lg border p-1',
         'max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width)',
         'data-[state=open]:animate-fade-in',
         className,

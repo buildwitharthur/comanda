@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Category } from '#/features/categories/api/list-categories';
+import type { Category } from '#/shared/api/list-categories';
 import { useDeleteCategory } from '#/features/categories/hooks/use-delete-category';
 import { Button } from '#/shared/components/ui/primitives/button';
 import {

@@ -1,6 +1,6 @@
 import { api } from '#/shared/lib/api';
 import type { paths } from '#/shared/types/api';
-import type { Category } from '#/features/categories/api/list-categories';
+import type { Category } from '#/shared/api/list-categories';
 
 export type UpdateCategoryBody =
   paths['/categories/{id}']['patch']['requestBody']['content']['application/json'];
