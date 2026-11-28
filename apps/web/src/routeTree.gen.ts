@@ -9,50 +9,198 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
-import { Route as IndexRouteImport } from './routes/index';
+import { Route as AuthRouteImport } from './routes/_auth';
+import { Route as ProtectedRouteImport } from './routes/_protected';
+import { Route as AuthIndexRouteImport } from './routes/_auth/index';
+import { Route as ProtectedCategoriesRouteImport } from './routes/_protected/categories';
+import { Route as ProtectedOrdersRouteImport } from './routes/_protected/orders';
+import { Route as ProtectedProductsRouteImport } from './routes/_protected/products';
+import { Route as ProtectedTablesRouteImport } from './routes/_protected/tables';
+import { Route as ProtectedUsersRouteImport } from './routes/_protected/users';
 
-const IndexRoute = IndexRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ProtectedRoute = ProtectedRouteImport.update({
+  id: '/_protected',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRoute,
+} as any);
+const ProtectedCategoriesRoute = ProtectedCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => ProtectedRoute,
+} as any);
+const ProtectedOrdersRoute = ProtectedOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => ProtectedRoute,
+} as any);
+const ProtectedProductsRoute = ProtectedProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => ProtectedRoute,
+} as any);
+const ProtectedTablesRoute = ProtectedTablesRouteImport.update({
+  id: '/tables',
+  path: '/tables',
+  getParentRoute: () => ProtectedRoute,
+} as any);
+const ProtectedUsersRoute = ProtectedUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => ProtectedRoute,
 } as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute;
+  '/': typeof AuthIndexRoute;
+  '/categories': typeof ProtectedCategoriesRoute;
+  '/orders': typeof ProtectedOrdersRoute;
+  '/products': typeof ProtectedProductsRoute;
+  '/tables': typeof ProtectedTablesRoute;
+  '/users': typeof ProtectedUsersRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute;
+  '/': typeof AuthIndexRoute;
+  '/categories': typeof ProtectedCategoriesRoute;
+  '/orders': typeof ProtectedOrdersRoute;
+  '/products': typeof ProtectedProductsRoute;
+  '/tables': typeof ProtectedTablesRoute;
+  '/users': typeof ProtectedUsersRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
-  '/': typeof IndexRoute;
+  '/_auth': typeof AuthRouteWithChildren;
+  '/_protected': typeof ProtectedRouteWithChildren;
+  '/_protected/categories': typeof ProtectedCategoriesRoute;
+  '/_protected/orders': typeof ProtectedOrdersRoute;
+  '/_protected/products': typeof ProtectedProductsRoute;
+  '/_protected/tables': typeof ProtectedTablesRoute;
+  '/_protected/users': typeof ProtectedUsersRoute;
+  '/_auth/': typeof AuthIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/';
+  fullPaths:
+    '/' | '/categories' | '/orders' | '/products' | '/tables' | '/users';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/';
-  id: '__root__' | '/';
+  to: '/' | '/categories' | '/orders' | '/products' | '/tables' | '/users';
+  id:
+    | '__root__'
+    | '/_auth'
+    | '/_protected'
+    | '/_protected/categories'
+    | '/_protected/orders'
+    | '/_protected/products'
+    | '/_protected/tables'
+    | '/_protected/users'
+    | '/_auth/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
+  AuthRoute: typeof AuthRouteWithChildren;
+  ProtectedRoute: typeof ProtectedRouteWithChildren;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/';
+    '/_auth': {
+      id: '/_auth';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof AuthRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/_protected': {
+      id: '/_protected';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof ProtectedRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/_auth/': {
+      id: '/_auth/';
       path: '/';
       fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
+      preLoaderRoute: typeof AuthIndexRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/_protected/categories': {
+      id: '/_protected/categories';
+      path: '/categories';
+      fullPath: '/categories';
+      preLoaderRoute: typeof ProtectedCategoriesRouteImport;
+      parentRoute: typeof ProtectedRoute;
+    };
+    '/_protected/orders': {
+      id: '/_protected/orders';
+      path: '/orders';
+      fullPath: '/orders';
+      preLoaderRoute: typeof ProtectedOrdersRouteImport;
+      parentRoute: typeof ProtectedRoute;
+    };
+    '/_protected/products': {
+      id: '/_protected/products';
+      path: '/products';
+      fullPath: '/products';
+      preLoaderRoute: typeof ProtectedProductsRouteImport;
+      parentRoute: typeof ProtectedRoute;
+    };
+    '/_protected/tables': {
+      id: '/_protected/tables';
+      path: '/tables';
+      fullPath: '/tables';
+      preLoaderRoute: typeof ProtectedTablesRouteImport;
+      parentRoute: typeof ProtectedRoute;
+    };
+    '/_protected/users': {
+      id: '/_protected/users';
+      path: '/users';
+      fullPath: '/users';
+      preLoaderRoute: typeof ProtectedUsersRouteImport;
+      parentRoute: typeof ProtectedRoute;
     };
   }
 }
 
+interface AuthRouteChildren {
+  AuthIndexRoute: typeof AuthIndexRoute;
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthIndexRoute: AuthIndexRoute,
+};
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren);
+
+interface ProtectedRouteChildren {
+  ProtectedCategoriesRoute: typeof ProtectedCategoriesRoute;
+  ProtectedOrdersRoute: typeof ProtectedOrdersRoute;
+  ProtectedProductsRoute: typeof ProtectedProductsRoute;
+  ProtectedTablesRoute: typeof ProtectedTablesRoute;
+  ProtectedUsersRoute: typeof ProtectedUsersRoute;
+}
+
+const ProtectedRouteChildren: ProtectedRouteChildren = {
+  ProtectedCategoriesRoute: ProtectedCategoriesRoute,
+  ProtectedOrdersRoute: ProtectedOrdersRoute,
+  ProtectedProductsRoute: ProtectedProductsRoute,
+  ProtectedTablesRoute: ProtectedTablesRoute,
+  ProtectedUsersRoute: ProtectedUsersRoute,
+};
+
+const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
+  ProtectedRouteChildren,
+);
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AuthRoute: AuthRouteWithChildren,
+  ProtectedRoute: ProtectedRouteWithChildren,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
