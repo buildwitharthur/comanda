@@ -1,4 +1,5 @@
 import { CategoryFormDialog } from '#/features/categories/components/ui/category-form-dialog';
+import { DeleteCategoryDialog } from '#/features/categories/components/ui/delete-category-dialog';
 import { useCategories } from '#/features/categories/hooks/use-categories';
 import { Button } from '#/shared/components/ui/primitives/button';
 import {
@@ -49,14 +50,24 @@ export const CategoriesList = () => {
               {dateFormatter.format(new Date(category.createdAt))}
             </TableCell>
             <TableCell className="text-right">
-              <CategoryFormDialog
-                category={category}
-                trigger={
-                  <Button variant="ghost" size="sm">
-                    Editar
-                  </Button>
-                }
-              />
+              <div className="flex justify-end gap-1">
+                <CategoryFormDialog
+                  category={category}
+                  trigger={
+                    <Button variant="ghost" size="sm">
+                      Editar
+                    </Button>
+                  }
+                />
+                <DeleteCategoryDialog
+                  category={category}
+                  trigger={
+                    <Button variant="ghost" size="sm" className="text-feedback-danger-fg">
+                      Excluir
+                    </Button>
+                  }
+                />
+              </div>
             </TableCell>
           </TableRow>
         ))}
