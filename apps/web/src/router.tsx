@@ -22,7 +22,7 @@ export function getRouter() {
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
     defaultPendingComponent: PendingScreen,
-    defaultPendingMs: 200,
+    defaultPendingMs: 100,
   });
 
   return router;

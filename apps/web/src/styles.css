@@ -636,6 +636,29 @@
       opacity: 0.15;
     }
   }
+
+  --animate-fade-in: fade-in var(--transition-fade-in);
+  --animate-fade-out: fade-out var(--transition-fade-out);
+  --animate-dialog-in: dialog-in var(--transition-fade-in);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-distance-md));
+    }
+  }
 }
 
 /* Tokens que mudam com o tema: inline para resolver no elemento (data-theme em qualquer nível). */
