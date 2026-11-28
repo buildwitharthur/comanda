@@ -7,14 +7,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '#/shared/components/ui/primitives/dropdown-menu';
+import { RoleBadge } from '#/shared/components/ui/role-badge';
 import { useLogout } from '#/shared/hooks/use-logout';
-import { cn } from '#/shared/lib/cn';
-
-const roles: Record<Session['role'], { label: string; className: string }> = {
-  ADMIN: { label: 'Admin', className: 'bg-role-admin-bg text-role-admin-fg' },
-  WAITER: { label: 'Garçom', className: 'bg-role-waiter-bg text-role-waiter-fg' },
-  KITCHEN: { label: 'Cozinha', className: 'bg-role-kitchen-bg text-role-kitchen-fg' },
-};
 
 const getInitials = (name: string) =>
   name
@@ -61,14 +55,7 @@ export const UserMenu = ({ user }: UserMenuProps) => {
             <span className="typo-label-md truncate">{user.name}</span>
             <span className="typo-caption text-text-muted truncate">@{user.username}</span>
           </span>
-          <span
-            className={cn(
-              'typo-label-sm flex h-(--component-badge-height) items-center rounded-(--component-badge-radius) px-(--component-badge-padding-x)',
-              roles[user.role].className,
-            )}
-          >
-            {roles[user.role].label}
-          </span>
+          <RoleBadge role={user.role} />
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={logout} className="text-feedback-danger-fg">
