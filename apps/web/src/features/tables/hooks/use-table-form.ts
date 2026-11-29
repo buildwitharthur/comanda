@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { handleApiError } from '#/shared/lib/handle-api-error';
 import { createTable } from '#/features/tables/api/create-table';
 import { tablesQueryKey } from '#/features/tables/api/list-tables';
 import type { Table } from '#/features/tables/api/list-tables';
@@ -29,6 +30,7 @@ export const useTableForm = ({ table, onSuccess }: UseTableFormParams) => {
 
       return table ? updateTable(table.id, body) : createTable(body);
     },
+    onError: handleApiError,
     onSuccess: (savedTable) => {
       queryClient.setQueryData<Table[]>(tablesQueryKey, (tables) => {
         if (!tables) {

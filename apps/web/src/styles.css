@@ -949,3 +949,43 @@
     box-shadow: var(--shadow-focus);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Toast (sonner)                                                     */
+/* ------------------------------------------------------------------ */
+
+[data-sonner-toaster] {
+  z-index: var(--z-index-toast);
+}
+
+[data-sonner-toaster] [data-sonner-toast] {
+  gap: calc(var(--spacing) * 2);
+  padding: var(--component-toast-padding);
+  border: var(--border-width-none);
+  border-radius: var(--component-toast-radius);
+  background-color: var(--theme-bg-inverse);
+  color: var(--theme-text-inverse);
+  box-shadow: var(--shadow-toast);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-snug);
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-decelerate);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type='success'] [data-icon] {
+  color: var(--theme-feedback-success-solid);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type='warning'] [data-icon] {
+  color: var(--theme-feedback-warning-solid);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type='error'] [data-icon] {
+  color: var(--theme-feedback-danger-solid);
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type='info'] [data-icon] {
+  color: var(--theme-feedback-info-solid);
+}

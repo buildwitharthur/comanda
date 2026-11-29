@@ -1,4 +1,6 @@
 import { QueryClient } from '@tanstack/react-query';
+import type { AxiosError } from 'axios';
+import type { ApiErrorResponse } from '#/shared/lib/handle-api-error';
 
 export const createQueryClient = () =>
   new QueryClient({
@@ -14,3 +16,9 @@ export const createQueryClient = () =>
       },
     },
   });
+
+declare module '@tanstack/react-query' {
+  interface Register {
+    defaultError: AxiosError<ApiErrorResponse>;
+  }
+}

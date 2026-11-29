@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
+import { handleApiError } from '#/shared/lib/handle-api-error';
 import { useNavigate } from '@tanstack/react-router';
 import { login } from '#/features/auth/api/login';
 import { loginSchema } from '#/features/auth/schemas/login-schema';
@@ -20,6 +21,7 @@ export const useLoginForm = () => {
 
   const { mutate } = useMutation({
     mutationFn: login,
+    onError: handleApiError,
     onSuccess: ({ token }) => {
       cookies.set(token);
       navigate({ to: '/tables' });

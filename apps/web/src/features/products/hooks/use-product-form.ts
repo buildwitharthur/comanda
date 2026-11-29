@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { handleApiError } from '#/shared/lib/handle-api-error';
 import { createProduct } from '#/features/products/api/create-product';
 import { productsQueryKey } from '#/features/products/api/list-products';
 import type { Product } from '#/features/products/api/list-products';
@@ -38,6 +39,7 @@ export const useProductForm = ({ product, onSuccess }: UseProductFormParams) => 
 
       return product ? updateProduct(product.id, body) : createProduct(body);
     },
+    onError: handleApiError,
     onSuccess: (savedProduct) => {
       queryClient.setQueryData<Product[]>(productsQueryKey, (products) => {
         if (!products) {

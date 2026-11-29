@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { handleApiError } from '#/shared/lib/handle-api-error';
 import { createUser } from '#/features/users/api/create-user';
 import { usersQueryKey } from '#/features/users/api/list-users';
 import type { User } from '#/features/users/api/list-users';
@@ -31,6 +32,7 @@ export const useUserForm = ({ user, onSuccess }: UseUserFormParams) => {
   const { mutateAsync } = useMutation({
     mutationFn: ({ password, ...values }: UserFormValues) =>
       user ? updateUser(user.id, values) : createUser({ ...values, password }),
+    onError: handleApiError,
     onSuccess: (savedUser) => {
       queryClient.setQueryData<User[]>(usersQueryKey, (users) => {
         if (!users) {
